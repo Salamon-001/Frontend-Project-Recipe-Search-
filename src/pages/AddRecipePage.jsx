@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import FormField from '../components/FormField.jsx';
+import Modal from '../components/Modal.jsx';
 import Page from '../components/Page.jsx';
 import SuccessMessage from '../components/SuccessMessage.jsx';
 import useLocalStorage from '../hooks/useLocalStorage.js';
@@ -29,10 +30,24 @@ export default function AddRecipePage() {
   const [touched, setTouched] = useState({});
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [recipePendingDeletion, setRecipePendingDeletion] = useState(null);
   const [storedRecipes, setStoredRecipes] = useLocalStorage(USER_RECIPES_KEY, []);
+  const savedRecipesHeadingRef = useRef(null);
+  const focusHeadingAfterDeleteRef = useRef(false);
   const errors = useMemo(() => validateRecipe(form), [form]);
   const savedRecipes = Array.isArray(storedRecipes) ? storedRecipes : [];
   const formIsValid = Object.keys(errors).length === 0;
+
+  const closeDeleteModal = useCallback(() => {
+    setRecipePendingDeletion(null);
+  }, []);
+
+  useEffect(() => {
+    if (!recipePendingDeletion && focusHeadingAfterDeleteRef.current) {
+      savedRecipesHeadingRef.current?.focus();
+      focusHeadingAfterDeleteRef.current = false;
+    }
+  }, [recipePendingDeletion]);
 
   function updateField(event) {
     const { name, value } = event.target;
@@ -76,6 +91,13 @@ export default function AddRecipePage() {
     ));
   }
 
+  function confirmDeleteRecipe() {
+    if (!recipePendingDeletion) return;
+    deleteRecipe(recipePendingDeletion.id);
+    focusHeadingAfterDeleteRef.current = true;
+    setRecipePendingDeletion(null);
+  }
+
   return (
     <Page title="Add a recipe" description="Save a recipe of your own in this browser.">
       <form className="recipe-form" onSubmit={handleSubmit} noValidate>
@@ -111,7 +133,7 @@ export default function AddRecipePage() {
       </form>
 
       <section className="saved-recipes" aria-labelledby="saved-recipes-title">
-        <h2 id="saved-recipes-title">Your saved recipes</h2>
+        <h2 id="saved-recipes-title" ref={savedRecipesHeadingRef} tabIndex={-1}>Your saved recipes</h2>
         {savedRecipes.length === 0 ? (
           <p className="saved-recipes-empty">No recipes added yet.</p>
         ) : (
@@ -122,7 +144,7 @@ export default function AddRecipePage() {
                   <h3>{recipe.name}</h3>
                   <p>{recipe.category}</p>
                 </div>
-                <button type="button" className="delete-recipe" aria-label={`Delete ${recipe.name}`} onClick={() => deleteRecipe(recipe.id)}>
+                <button type="button" className="delete-recipe" aria-label={`Delete ${recipe.name}`} onClick={() => setRecipePendingDeletion(recipe)}>
                   Delete
                 </button>
               </li>
@@ -130,6 +152,19 @@ export default function AddRecipePage() {
           </ul>
         )}
       </section>
+
+      <Modal isOpen={Boolean(recipePendingDeletion)} onClose={closeDeleteModal}>
+        <Modal.Title>Delete this recipe?</Modal.Title>
+        <Modal.Description>
+          Do you want to delete “{recipePendingDeletion?.name}” from your saved recipes?
+        </Modal.Description>
+        <Modal.Actions>
+          <button type="button" className="modal-action-button" onClick={closeDeleteModal}>Cancel</button>
+          <button type="button" className="modal-action-button modal-action-button--danger" onClick={confirmDeleteRecipe}>
+            Delete
+          </button>
+        </Modal.Actions>
+      </Modal>
     </Page>
   );
 }
