@@ -27,7 +27,7 @@ function FavoritesProbe() {
 
 function renderWithFavorites(ui) {
   return render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <FavoritesProvider>{ui}</FavoritesProvider>
     </MemoryRouter>,
   );
