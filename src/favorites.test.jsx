@@ -4,7 +4,8 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import FavoriteButton from './components/FavoriteButton.jsx';
-import { FavoritesProvider, useFavorites } from './context/FavoritesContext.jsx';
+import { FavoritesProvider } from './context/FavoritesContext.jsx';
+import { useFavorites } from './context/useFavorites.js';
 import FavoritesPage from './pages/FavoritesPage.jsx';
 
 const meal = {
@@ -26,7 +27,7 @@ function FavoritesProbe() {
 
 function renderWithFavorites(ui) {
   return render(
-    <MemoryRouter>
+    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <FavoritesProvider>{ui}</FavoritesProvider>
     </MemoryRouter>,
   );
