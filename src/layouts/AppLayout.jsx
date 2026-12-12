@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext.jsx';
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -8,6 +9,8 @@ const links = [
 ];
 
 export default function AppLayout() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -19,6 +22,14 @@ export default function AppLayout() {
             </NavLink>
           ))}
         </nav>
+        <button
+          className="theme-toggle"
+          type="button"
+          aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+          onClick={toggleTheme}
+        >
+          {theme === 'light' ? 'Dark theme' : 'Light theme'}
+        </button>
       </header>
       <main id="main-content" className="main-content"><Outlet /></main>
       <footer className="site-footer">A student project in progress · SFT6311 Front-end Development</footer>
