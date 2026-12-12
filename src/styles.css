@@ -7,6 +7,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
+  --text: #22251f;
+  --surface: #fff;
+  --border: #deddd5;
+  --muted: #62645d;
+  --accent: #a34f2b;
 }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; min-height: 100vh; }
@@ -36,4 +41,27 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); letter-sp
 .favorite-toggle[aria-pressed="true"] { border-color: #a34f2b; color: #8b492d; }
 .favorite-toggle:hover { background: #eae8df; }
 .empty-favorites { margin-top: 24px; }
+.recipe-form { display: grid; gap: 20px; width: 100%; margin-top: 32px; }
+.form-field { display: grid; gap: 8px; min-width: 0; }
+.form-field label { font-weight: 700; color: var(--text); }
+.form-field input, .form-field select, .form-field textarea { display: block; width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }
+.form-field textarea { resize: vertical; }
+.form-field input[aria-invalid="true"], .form-field select[aria-invalid="true"], .form-field textarea[aria-invalid="true"] { border-color: #b42318; }
+:root[data-theme="dark"] .form-field input[aria-invalid="true"], :root[data-theme="dark"] .form-field select[aria-invalid="true"], :root[data-theme="dark"] .form-field textarea[aria-invalid="true"] { border-color: #ff8a80; }
+.field-error { margin: 0; color: #a32118; font-size: .92rem; line-height: 1.45; }
+:root[data-theme="dark"] .field-error { color: #ffaaa3; }
+.submit-recipe, .delete-recipe { width: fit-content; padding: 11px 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+:root[data-theme="dark"] .submit-recipe, :root[data-theme="dark"] .delete-recipe { color: #1d211e; }
+.submit-recipe:disabled { border-color: var(--border); background: var(--soft-surface); color: var(--text); cursor: not-allowed; }
+.success-message { margin: 0; color: #176b37; font-weight: 700; }
+:root[data-theme="dark"] .success-message { color: #8ee0a5; }
+.saved-recipes { margin-top: 48px; }
+.saved-recipes h2 { margin: 0; font-size: clamp(1.4rem, 4vw, 2rem); }
+.saved-recipes-empty { color: var(--muted); }
+.saved-recipe-list { display: grid; gap: 12px; margin: 20px 0 0; padding: 0; list-style: none; }
+.saved-recipe-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.saved-recipe-item h3, .saved-recipe-item p { margin: 0; overflow-wrap: anywhere; }
+.saved-recipe-item p { margin-top: 4px; color: var(--muted); }
+.delete-recipe { flex: 0 0 auto; padding: 8px 12px; }
 @media (max-width: 600px) { .site-header { width: calc(100% - 32px); align-items: flex-start; flex-direction: column; gap: 14px; } .site-header nav { gap: 2px; } .nav-link { padding: 8px 10px; font-size: .9rem; } .main-content, .site-footer { width: calc(100% - 32px); } .page { padding: 76px 0; } }
+@media (max-width: 380px) { .saved-recipe-item { align-items: flex-start; flex-direction: column; } }
