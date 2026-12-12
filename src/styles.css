@@ -81,5 +81,15 @@ h1 { max-width: 720px; margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); letter-sp
 .saved-recipe-item h3, .saved-recipe-item p { margin: 0; overflow-wrap: anywhere; }
 .saved-recipe-item p { margin-top: 4px; color: var(--muted); }
 .delete-recipe { flex: 0 0 auto; padding: 8px 12px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgb(0 0 0 / 68%); }
+.modal-dialog { width: calc(100% - 2rem); max-width: 28rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 24px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgb(0 0 0 / 35%); }
+.modal-dialog:focus { outline: none; }
+.modal-title { margin: 0; font-size: clamp(1.35rem, 5vw, 1.7rem); line-height: 1.2; }
+.modal-description { margin: 16px 0 0; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+.modal-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.modal-action-button { min-height: 44px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--soft-surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+.modal-action-button--danger { border-color: var(--accent); background: var(--accent); color: #fff; }
+:root[data-theme="dark"] .modal-action-button--danger { color: #1d211e; }
+.modal-dialog :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 @media (max-width: 600px) { .site-header { width: calc(100% - 32px); align-items: flex-start; flex-direction: column; gap: 14px; } .site-header nav { gap: 2px; } .nav-link { padding: 8px 10px; font-size: .9rem; } .main-content, .site-footer { width: calc(100% - 32px); } .page { padding: 76px 0; } }
 @media (max-width: 380px) { .saved-recipe-item { align-items: flex-start; flex-direction: column; } }
