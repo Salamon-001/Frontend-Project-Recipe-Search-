@@ -1,48 +1,31 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useMemo } from 'react';
+import useLocalStorage from '../hooks/useLocalStorage.js';
 
 const FavoritesContext = createContext(null);
 const STORAGE_KEY = 'recipe-finder-favorites';
 
-function readFavorites() {
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (!stored) return [];
-
-    const parsed = JSON.parse(stored);
-    if (!Array.isArray(parsed)) return [];
-    return parsed.filter((meal) => meal && typeof meal === 'object' && meal.idMeal && meal.strMeal);
-  } catch {
-    return [];
-  }
-}
-
-function writeFavorites(favorites) {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-  } catch {
-    // Favorites continue to work in memory when browser storage is unavailable.
-  }
+function validateFavorites(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter((meal) => meal && typeof meal === 'object' && meal.idMeal && meal.strMeal);
 }
 
 export function FavoritesProvider({ children }) {
-  const [favorites, setFavorites] = useState(readFavorites);
-
-  useEffect(() => {
-    writeFavorites(favorites);
-  }, [favorites]);
+  const [storedFavorites, setStoredFavorites] = useLocalStorage(STORAGE_KEY, []);
+  const favorites = useMemo(() => validateFavorites(storedFavorites), [storedFavorites]);
 
   const addFavorite = useCallback((meal) => {
     if (!meal?.idMeal || !meal?.strMeal) return;
-    setFavorites((current) => (
-      current.some((favorite) => favorite.idMeal === meal.idMeal)
-        ? current
-        : [...current, meal]
-    ));
-  }, []);
+    setStoredFavorites((current) => {
+      const validFavorites = validateFavorites(current);
+      return validFavorites.some((favorite) => favorite.idMeal === meal.idMeal)
+        ? validFavorites
+        : [...validFavorites, meal];
+    });
+  }, [setStoredFavorites]);
 
   const removeFavorite = useCallback((mealId) => {
-    setFavorites((current) => current.filter((meal) => meal.idMeal !== mealId));
-  }, []);
+    setStoredFavorites((current) => validateFavorites(current).filter((meal) => meal.idMeal !== mealId));
+  }, [setStoredFavorites]);
 
   const isFavorite = useCallback(
     (mealId) => favorites.some((meal) => meal.idMeal === mealId),
