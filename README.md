@@ -2,9 +2,9 @@
 
 ## Project overview
 
-Recipe Finder with Filters is a single-page application concept for people who want to decide what to cook without browsing unrelated recipe sites. It will bring recipe discovery into one place, with planned search and filters to help users find meals that match their needs.
+Recipe Finder with Filters is a single-page application for people who want to decide what to cook without browsing unrelated recipe sites. It brings recipe discovery into one place, with name search, category filters, sorting, favorites, theme preferences, and a form for saving personal recipes in the browser.
 
-The app now loads recipes and categories from TheMealDB on the Recipes page. Users can search recipe names, narrow results by category, and sort names A–Z or Z–A. Requests show loading, error, and empty-result states. Search input is debounced to avoid a request for every keystroke.
+The Recipes page loads recipes and categories from TheMealDB. Users can search recipe names, narrow results by category, sort names A–Z or Z–A, and save API recipes to favorites. Favorites and user-created recipes persist in localStorage. A Context API theme provider supports light and dark themes. The add-recipe page validates and saves a user's own recipes locally. Requests show loading, error, and empty-result states; search input is debounced to avoid a request for every keystroke. The recipe details route currently displays a placeholder with the route ID.
 
 ## Stack
 
@@ -12,7 +12,8 @@ The app now loads recipes and categories from TheMealDB on the Recipes page. Use
 - Vite
 - React Router 6
 - Vitest (unit tests)
-- CSS
+- React Testing Library, user-event and jsdom (component and interaction tests)
+- Plain CSS
 
 ## Recipe data API
 
@@ -35,6 +36,16 @@ The free API provides its own catalog and query behavior; this app does not clai
 | `/favorites` | Favorites |
 | `/add-recipe` | Add a recipe |
 | `*` | Not found (404) |
+
+## Current functionality and testing
+
+- Search recipes by name, filter by category and sort results A–Z or Z–A.
+- Add or remove API recipes from favorites; the favorites list persists in localStorage.
+- Switch between light and dark themes; the preference persists in localStorage.
+- Add personal recipes with validation, review the saved name/category list and delete entries. These records are stored in the current browser and are not sent to TheMealDB.
+- Automated checks run with `npm test`; the current suite has 22 passing tests.
+
+Reusable UI pieces are organized under `src/components/`, page-level route views under `src/pages/`, shared layout under `src/layouts/`, and shared state under `src/context/`. The custom `useLocalStorage` hook is used for both favorites and personal recipes.
 
 ## Install and run
 
@@ -65,8 +76,8 @@ This is a preliminary division of work. Both students should make a comparable c
 - **Adilet**: React Router and shared layout, favorites, Context API theme/preferences, and the add-recipe form.
 - **Both students**: integration, responsive/accessibility review, tests, documentation, and presentation/oral defense preparation.
 
-This is a preliminary plan: initial API loading, name search, category selection, and sorting are now implemented. The remaining items above are planned and should not be treated as completed.
+This remains a preliminary responsibility plan. Both students should make a comparable contribution, visible in the Git history. Items in this plan describe ownership and do not by themselves prove that a requirement is complete; use the implementation, tests and report as evidence.
 
 ## Next project stages
 
-Continue with full recipe details, ingredient filters, favorites, theme/preferences, and a validated add-recipe form. The full assignment also calls for at least 8 reusable components, a custom hook, three justified performance optimizations, an advanced React pattern, at least 8 automated tests, responsive and accessible behavior, Git workflow evidence, and a final report/presentation. Track progress against the official assignment before submission.
+Remaining project work includes full recipe details, an ingredient filter, final integration and review, and evidence for every assignment requirement. Before submission, verify the reusable-component count, justify three performance optimizations and one advanced React pattern, run the app at 360/768/1280 px without horizontal scrolling, complete a keyboard and accessibility review (including Lighthouse), and prepare the report and presentation. Keep the README, report and Git history consistent with the features that are actually complete.
