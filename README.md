@@ -61,8 +61,8 @@ npm test
 
 This is a preliminary division of work. Both students should make a comparable contribution, visible in the Git history.
 
-- **[Student 1 name]**: TheMealDB API integration, recipe loading, search, category/ingredient filters, sorting, and recipe details.
-- **[Student 2 name]**: React Router and shared layout, favorites, Context API theme/preferences, and the add-recipe form.
+- **Nurtas**: TheMealDB API integration, recipe loading, search, category/ingredient filters, sorting, and recipe details.
+- **Adilet**: React Router and shared layout, favorites, Context API theme/preferences, and the add-recipe form.
 - **Both students**: integration, responsive/accessibility review, tests, documentation, and presentation/oral defense preparation.
 
 This is a preliminary plan: initial API loading, name search, category selection, and sorting are now implemented. The remaining items above are planned and should not be treated as completed.
