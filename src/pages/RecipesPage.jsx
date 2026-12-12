@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Page from '../components/Page.jsx';
+import RecipeCard from '../components/RecipeCard.jsx';
 import { getCategories, getMealsByCategory, searchMeals } from '../api/mealDb.js';
 import { sortMeals } from '../utils.js';
 
@@ -76,14 +76,7 @@ export default function RecipesPage() {
       {!loading && !error && sortedMeals.length === 0 && <p className="status" role="status">No recipes found. Try another search or category.</p>}
       {!loading && !error && sortedMeals.length > 0 && (
         <ul className="recipe-grid" aria-label="Recipes">
-          {sortedMeals.map((meal) => (
-            <li className="recipe-card" key={meal.idMeal}>
-              <Link to={`/recipes/${meal.idMeal}`} className="recipe-card-link">
-                <img src={meal.strMealThumb} alt="" loading="lazy" />
-                <span>{meal.strMeal}</span>
-              </Link>
-            </li>
-          ))}
+          {sortedMeals.map((meal) => <RecipeCard key={meal.idMeal} meal={meal} />)}
         </ul>
       )}
       <p className="api-note">Recipe data provided by TheMealDB. Results reflect the free API catalog.</p>
