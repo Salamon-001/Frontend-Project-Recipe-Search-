@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ThemeContext } from './ThemeStore.js';
 
-const ThemeContext = createContext(null);
 const STORAGE_KEY = 'recipe-finder-theme';
 const THEMES = new Set(['light', 'dark']);
 
@@ -31,10 +31,4 @@ export function ThemeProvider({ children }) {
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) throw new Error('useTheme must be used within a ThemeProvider');
-  return context;
 }

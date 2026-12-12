@@ -1,4 +1,4 @@
-import { useFavorites } from '../context/FavoritesContext.jsx';
+import { useFavorites } from '../context/useFavorites.js';
 
 export default function FavoriteButton({ meal }) {
   const { addFavorite, removeFavorite, isFavorite } = useFavorites();

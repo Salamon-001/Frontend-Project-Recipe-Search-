@@ -1,7 +1,7 @@
-import { createContext, useCallback, useContext, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import useLocalStorage from '../hooks/useLocalStorage.js';
+import { FavoritesContext } from './FavoritesStore.js';
 
-const FavoritesContext = createContext(null);
 const STORAGE_KEY = 'recipe-finder-favorites';
 
 function validateFavorites(value) {
@@ -38,10 +38,4 @@ export function FavoritesProvider({ children }) {
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
-}
-
-export function useFavorites() {
-  const context = useContext(FavoritesContext);
-  if (!context) throw new Error('useFavorites must be used within a FavoritesProvider');
-  return context;
 }

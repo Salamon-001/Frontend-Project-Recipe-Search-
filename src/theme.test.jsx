@@ -2,7 +2,8 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ThemeProvider, useTheme } from './context/ThemeContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
+import { useTheme } from './context/useTheme.js';
 
 function ThemeProbe() {
   const { theme, toggleTheme } = useTheme();

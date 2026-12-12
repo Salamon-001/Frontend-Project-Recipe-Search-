@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Page from '../components/Page.jsx';
 import RecipeCard from '../components/RecipeCard.jsx';
-import { useFavorites } from '../context/FavoritesContext.jsx';
+import { useFavorites } from '../context/useFavorites.js';
 
 export default function FavoritesPage() {
   const { favorites } = useFavorites();
@@ -10,7 +10,7 @@ export default function FavoritesPage() {
     <Page title="Favorites" description="Recipes you have saved for later.">
       {favorites.length === 0 ? (
         <div className="empty-favorites">
-          <p>You haven't saved any favorite recipes yet.</p>
+          <p>You haven&apos;t saved any favorite recipes yet.</p>
           <Link className="text-link" to="/recipes">Browse recipes</Link>
         </div>
       ) : (
